@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<title>چقدر شبیه ریکا قادری هستی؟</title>
+<style>
+body {
+    font-family: sans-serif;
+    background: #f2f2f2;
+    direction: rtl;
+}
+.container {
+    max-width: 800px;
+    background: white;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 14px;
+}
+.question {
+    margin-bottom: 18px;
+}
+button {
+    padding: 12px 25px;
+    background: #8e24aa;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+.result {
+    margin-top: 25px;
+    font-size: 18px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h2>😂 تست طنز شخصیت‌شناسی</h2>
+<h3>چقدر شبیه ریکا قادری هستی؟</h3>
+
+<form id="quiz">
+
+<script>
+const questions = [
+"تو جمع بیشتر چطوری هستی؟",
+"وقتی یکی بهت تیکه میندازه…",
+"بیشتر پولتو خرج چی می‌کنی؟",
+"اعتمادبه‌نفست چقدره؟",
+"تو بحث‌ها معمولاً…",
+"اگه معروف بشی…",
+"صبح‌ها چطوری بیدار می‌شی؟",
+"استایلت بیشتر کدومه؟",
+"تو اینستاگرام…",
+"وقتی عصبی می‌شی…",
+"دوست داری بقیه در موردت چی بگن؟",
+"بزرگ‌ترین نقطه قوتت؟",
+"بزرگ‌ترین ضعفت؟",
+"اگه رئیس باشی…",
+"به خودت از ۱۰ چند می‌دی؟"
+];
+
+for(let i=0;i<questions.length;i++){
+document.write(`
+<div class="question">
+<p>${i+1}️⃣ ${questions[i]}</p>
+<input type="radio" name="q${i}" value="3"> خیلی خفن و خاص  
+<br><input type="radio" name="q${i}" value="2"> نرمال و قابل قبول  
+<br><input type="radio" name="q${i}" value="1"> معمولی یا شلخته  
+</div>
+`);
+}
+</script>
+
+<button type="button" onclick="calculate()">نتیجه تست 😎</button>
+</form>
+
+<div class="result" id="result"></div>
+</div>
+
+<script>
+function calculate(){
+    let score = 0;
+    for(let i=0;i<15;i++){
+        let q = document.querySelector(`input[name="q${i}"]:checked`);
+        if(q) score += parseInt(q.value);
+    }
+
+    let percent = Math.round((score / 45) * 100);
+    let text = "";
+
+    if(percent >= 85){
+        text = "🔥🔥 تو خودِ ریکا قادری هستی! اعتمادبه‌نفس ۱۰۰٪، انرژی بالا، احتمالاً تو آینه به خودت چشمک می‌زنی.";
+    } 
+    else if(percent >= 65){
+        text = "😎 خیلی شبیه ریکا قادری هستی! فقط یه کم دیگه جسارت بزنی، تمومه.";
+    } 
+    else if(percent >= 40){
+        text = "🙂 شباهت متوسط داری؛ ریکای درونت هنوز در حال لود شدنه...";
+    } 
+    else {
+        text = "😂 تو اصلاً ریکا نیستی! ولی نگران نباش، شخصیت خودت خاص‌تره (شاید).";
+    }
+
+    document.getElementById("result").innerHTML =
+    `درصد شباهت: ${percent}% <br><br>${text}`;
+}
+</script>
+
+</body>
+</html>
